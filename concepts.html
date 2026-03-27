@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Concepts — DEIL</title>
+  <link rel="stylesheet" href="concepts.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="site-title-bar"><span class="site-title-text">DIGITAL ELECTRONICS INTERACTIVE LAB</span></div>
+
+  <nav class="navbar">
+    <div class="nav-logo">DEIL</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="concepts.html" class="active">Concepts</a></li>
+      <li><a href="lab.html">Lab</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="concepts.html">Concepts</a>
+    <a href="lab.html">Lab</a>
+    <a href="about.html">About Us</a>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-tag"> Core Concepts</div>
+      <h1>Digital Electronics <span class="accent">Fundamentals</span></h1>
+      <p>Deep-dive into the building blocks of all digital systems — with truth tables, circuit diagrams, and animations.</p>
+    </div>
+    <!-- Concept Nav Pills -->
+    <div class="concept-nav">
+      <a href="#logic-gates" class="pill active">Logic Gates</a>
+      <a href="#flip-flops" class="pill">Flip-Flops</a>
+      <a href="#counters" class="pill">Counters</a>
+      <a href="#registers" class="pill">Registers</a>
+    </div>
+  </div>
+
+  <!-- ========== LOGIC GATES ========== -->
+  <section class="concept-section" id="logic-gates">
+    <div class="container">
+      <div class="concept-header">
+        <div class="concept-number">01</div>
+        <div>
+          <div class="section-tag"> Boolean Logic</div>
+          <h2 class="concept-title">Logic Gates</h2>
+        </div>
+      </div>
+      <div class="concept-intro">
+        <p>A <strong>logic gate</strong> is the fundamental building block of digital circuits. It performs a basic logical operation (Boolean function) on one or more binary inputs and produces a single binary output. Every processor, memory chip, and digital system is built from combinations of these gates.</p>
+        <p>Each gate corresponds to a Boolean algebra operation. The output depends entirely on the current state of the inputs — no memory, no history.</p>
+      </div>
+
+      <div class="gates-grid">
+        <!-- AND -->
+        <div class="gate-card" data-gate="and">
+          <div class="gate-header"><span class="gate-name">AND Gate</span><span class="gate-symbol">·</span></div>
+          <p class="gate-desc">Output is HIGH only when ALL inputs are HIGH. Like a series switch circuit.</p>
+          <div class="gate-visual">
+            <svg viewBox="0 0 160 80" class="gate-svg">
+              <line x1="10" y1="28" x2="50" y2="28" stroke="#c14953" stroke-width="2"/>
+              <line x1="10" y1="52" x2="50" y2="52" stroke="#c14953" stroke-width="2"/>
+              <rect x="50" y="15" width="50" height="50" rx="0" fill="none" stroke="#c14953" stroke-width="2"/>
+              <path d="M100 15 L100 65 Q140 65 140 40 Q140 15 100 15Z" fill="none" stroke="#c14953" stroke-width="2"/>
+              <line x1="140" y1="40" x2="155" y2="40" stroke="#c14953" stroke-width="2"/>
+              <text x="75" y="44" fill="#c14953" font-family="monospace" font-size="11" text-anchor="middle">AND</text>
+              <text x="5" y="31" fill="#848fa5" font-family="monospace" font-size="10">A</text>
+              <text x="5" y="55" fill="#848fa5" font-family="monospace" font-size="10">B</text>
+              <text x="148" y="44" fill="#848fa5" font-family="monospace" font-size="10">Y</text>
+            </svg>
+          </div>
+          <div class="truth-table">
+            <table>
+              <thead><tr><th>A</th><th>B</th><th>Y=A·B</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td class="out-low">0</td></tr>
+                <tr><td>0</td><td>1</td><td class="out-low">0</td></tr>
+                <tr><td>1</td><td>0</td><td class="out-low">0</td></tr>
+                <tr><td>1</td><td>1</td><td class="out-high">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gate-example"><span class="ex-label">Example:</span> Door opens only if BOTH key AND biometric match.</div>
+        </div>
+
+        <!-- OR -->
+        <div class="gate-card" data-gate="or">
+          <div class="gate-header"><span class="gate-name">OR Gate</span><span class="gate-symbol">+</span></div>
+          <p class="gate-desc">Output is HIGH when AT LEAST ONE input is HIGH. Like a parallel switch circuit.</p>
+          <div class="gate-visual">
+            <svg viewBox="0 0 160 80" class="gate-svg">
+              <line x1="10" y1="28" x2="52" y2="28" stroke="#848fa5" stroke-width="2"/>
+              <line x1="10" y1="52" x2="52" y2="52" stroke="#848fa5" stroke-width="2"/>
+              <path d="M50 15 Q65 15 85 22 Q110 30 140 40 Q110 50 85 58 Q65 65 50 65 Q63 52 63 40 Q63 28 50 15Z" fill="none" stroke="#848fa5" stroke-width="2"/>
+              <line x1="140" y1="40" x2="155" y2="40" stroke="#848fa5" stroke-width="2"/>
+              <text x="95" y="44" fill="#848fa5" font-family="monospace" font-size="11" text-anchor="middle">OR</text>
+              <text x="5" y="31" fill="#4c4c47" font-family="monospace" font-size="10">A</text>
+              <text x="5" y="55" fill="#4c4c47" font-family="monospace" font-size="10">B</text>
+              <text x="148" y="44" fill="#4c4c47" font-family="monospace" font-size="10">Y</text>
+            </svg>
+          </div>
+          <div class="truth-table">
+            <table>
+              <thead><tr><th>A</th><th>B</th><th>Y=A+B</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td class="out-low">0</td></tr>
+                <tr><td>0</td><td>1</td><td class="out-high">1</td></tr>
+                <tr><td>1</td><td>0</td><td class="out-high">1</td></tr>
+                <tr><td>1</td><td>1</td><td class="out-high">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gate-example"><span class="ex-label">Example:</span> Alarm triggers if motion OR temperature sensor fires.</div>
+        </div>
+
+        <!-- NOT -->
+        <div class="gate-card" data-gate="not">
+          <div class="gate-header"><span class="gate-name">NOT Gate</span><span class="gate-symbol">¬</span></div>
+          <p class="gate-desc">Output is the inverse of the input. Also called an inverter. Single input only.</p>
+          <div class="gate-visual">
+            <svg viewBox="0 0 160 80" class="gate-svg">
+              <line x1="10" y1="40" x2="50" y2="40" stroke="#4c4c47" stroke-width="2"/>
+              <polygon points="50,15 110,40 50,65" fill="none" stroke="#4c4c47" stroke-width="2"/>
+              <circle cx="115" cy="40" r="5" fill="none" stroke="#4c4c47" stroke-width="2"/>
+              <line x1="120" y1="40" x2="155" y2="40" stroke="#4c4c47" stroke-width="2"/>
+              <text x="72" y="44" fill="#4c4c47" font-family="monospace" font-size="11" text-anchor="middle">NOT</text>
+              <text x="5" y="44" fill="#4c4c47" font-family="monospace" font-size="10">A</text>
+              <text x="148" y="44" fill="#4c4c47" font-family="monospace" font-size="10">Y</text>
+            </svg>
+          </div>
+          <div class="truth-table">
+            <table>
+              <thead><tr><th>A</th><th>Y=Ā</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td class="out-high">1</td></tr>
+                <tr><td>1</td><td class="out-low">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gate-example"><span class="ex-label">Example:</span> LED is ON when switch is OFF (active-low logic).</div>
+        </div>
+
+        <!-- NAND -->
+        <div class="gate-card" data-gate="nand">
+          <div class="gate-header"><span class="gate-name">NAND Gate</span><span class="gate-symbol">⊼</span></div>
+          <p class="gate-desc">NOT-AND: Output is LOW only when ALL inputs are HIGH. Universal gate.</p>
+          <div class="gate-visual">
+            <svg viewBox="0 0 160 80" class="gate-svg">
+              <line x1="10" y1="28" x2="50" y2="28" stroke="#c14953" stroke-width="2"/>
+              <line x1="10" y1="52" x2="50" y2="52" stroke="#c14953" stroke-width="2"/>
+              <rect x="50" y="15" width="50" height="50" rx="0" fill="none" stroke="#c14953" stroke-width="2"/>
+              <path d="M100 15 L100 65 Q135 65 135 40 Q135 15 100 15Z" fill="none" stroke="#c14953" stroke-width="2"/>
+              <circle cx="140" cy="40" r="5" fill="none" stroke="#c14953" stroke-width="2"/>
+              <line x1="145" y1="40" x2="155" y2="40" stroke="#c14953" stroke-width="2"/>
+              <text x="75" y="44" fill="#c14953" font-family="monospace" font-size="10" text-anchor="middle">NAND</text>
+              <text x="5" y="31" fill="#848fa5" font-family="monospace" font-size="10">A</text>
+              <text x="5" y="55" fill="#848fa5" font-family="monospace" font-size="10">B</text>
+            </svg>
+          </div>
+          <div class="truth-table">
+            <table>
+              <thead><tr><th>A</th><th>B</th><th>Y=Ā·B̄</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td class="out-high">1</td></tr>
+                <tr><td>0</td><td>1</td><td class="out-high">1</td></tr>
+                <tr><td>1</td><td>0</td><td class="out-high">1</td></tr>
+                <tr><td>1</td><td>1</td><td class="out-low">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gate-example"><span class="ex-label">Note:</span> NAND is a universal gate — any logic can be built from NAND alone.</div>
+        </div>
+
+        <!-- NOR -->
+        <div class="gate-card" data-gate="nor">
+          <div class="gate-header"><span class="gate-name">NOR Gate</span><span class="gate-symbol">⊽</span></div>
+          <p class="gate-desc">NOT-OR: Output is HIGH only when ALL inputs are LOW. Also a universal gate.</p>
+          <div class="gate-visual">
+            <svg viewBox="0 0 160 80" class="gate-svg">
+              <line x1="10" y1="28" x2="52" y2="28" stroke="#848fa5" stroke-width="2"/>
+              <line x1="10" y1="52" x2="52" y2="52" stroke="#848fa5" stroke-width="2"/>
+              <path d="M50 15 Q65 15 85 22 Q105 30 133 40 Q105 50 85 58 Q65 65 50 65 Q63 52 63 40 Q63 28 50 15Z" fill="none" stroke="#848fa5" stroke-width="2"/>
+              <circle cx="138" cy="40" r="5" fill="none" stroke="#848fa5" stroke-width="2"/>
+              <line x1="143" y1="40" x2="155" y2="40" stroke="#848fa5" stroke-width="2"/>
+              <text x="92" y="44" fill="#848fa5" font-family="monospace" font-size="11" text-anchor="middle">NOR</text>
+              <text x="5" y="31" fill="#4c4c47" font-family="monospace" font-size="10">A</text>
+              <text x="5" y="55" fill="#4c4c47" font-family="monospace" font-size="10">B</text>
+            </svg>
+          </div>
+          <div class="truth-table">
+            <table>
+              <thead><tr><th>A</th><th>B</th><th>Y</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td class="out-high">1</td></tr>
+                <tr><td>0</td><td>1</td><td class="out-low">0</td></tr>
+                <tr><td>1</td><td>0</td><td class="out-low">0</td></tr>
+                <tr><td>1</td><td>1</td><td class="out-low">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gate-example"><span class="ex-label">Note:</span> NOR is a universal gate — any logic can be built from NOR alone.</div>
+        </div>
+
+        <!-- XOR -->
+        <div class="gate-card" data-gate="xor">
+          <div class="gate-header"><span class="gate-name">XOR Gate</span><span class="gate-symbol">⊕</span></div>
+          <p class="gate-desc">Exclusive OR: Output is HIGH when inputs are DIFFERENT. Core of arithmetic circuits.</p>
+          <div class="gate-visual">
+            <svg viewBox="0 0 160 80" class="gate-svg">
+              <line x1="10" y1="28" x2="55" y2="28" stroke="#c14953" stroke-width="2"/>
+              <line x1="10" y1="52" x2="55" y2="52" stroke="#c14953" stroke-width="2"/>
+              <path d="M52 15 Q67 15 87 22 Q112 30 140 40 Q112 50 87 58 Q67 65 52 65 Q65 52 65 40 Q65 28 52 15Z" fill="none" stroke="#c14953" stroke-width="2"/>
+              <path d="M44 15 Q57 28 57 40 Q57 52 44 65" fill="none" stroke="#c14953" stroke-width="2"/>
+              <line x1="140" y1="40" x2="155" y2="40" stroke="#c14953" stroke-width="2"/>
+              <text x="98" y="44" fill="#c14953" font-family="monospace" font-size="11" text-anchor="middle">XOR</text>
+              <text x="5" y="31" fill="#848fa5" font-family="monospace" font-size="10">A</text>
+              <text x="5" y="55" fill="#848fa5" font-family="monospace" font-size="10">B</text>
+            </svg>
+          </div>
+          <div class="truth-table">
+            <table>
+              <thead><tr><th>A</th><th>B</th><th>Y=A⊕B</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td class="out-low">0</td></tr>
+                <tr><td>0</td><td>1</td><td class="out-high">1</td></tr>
+                <tr><td>1</td><td>0</td><td class="out-high">1</td></tr>
+                <tr><td>1</td><td>1</td><td class="out-low">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gate-example"><span class="ex-label">Example:</span> Half-adder sum bit uses XOR. Parity checkers use XOR chains.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FLIP-FLOPS ========== -->
+  <section class="concept-section dark-section" id="flip-flops">
+    <div class="container">
+      <div class="concept-header light">
+        <div class="concept-number light">02</div>
+        <div>
+          <div class="section-tag light"> Sequential Logic</div>
+          <h2 class="concept-title light">Flip-Flops</h2>
+        </div>
+      </div>
+      <div class="concept-intro light">
+        <p>A <strong>flip-flop</strong> is a bistable multivibrator — a circuit that has two stable states and can be used to store state information. Unlike logic gates (combinational), flip-flops are sequential: the output depends on current inputs AND the previous state. They are the fundamental storage elements of digital systems.</p>
+      </div>
+      <div class="ff-grid">
+        <!-- SR FF -->
+        <div class="ff-card">
+          <div class="ff-badge">SR</div>
+          <h3>SR Flip-Flop</h3>
+          <p>The Set-Reset (SR) flip-flop has two inputs: S (Set) and R (Reset). Setting S=1 makes Q=1. Setting R=1 makes Q=0. The forbidden state S=R=1 must be avoided.</p>
+          <div class="ff-diagram">
+            <svg viewBox="0 0 200 120" class="ff-svg">
+              <rect x="60" y="20" width="80" height="80" rx="4" fill="none" stroke="#848fa5" stroke-width="2"/>
+              <text x="100" y="65" fill="#848fa5" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">SR</text>
+              <line x1="10" y1="45" x2="60" y2="45" stroke="#848fa5" stroke-width="2"/>
+              <line x1="10" y1="75" x2="60" y2="75" stroke="#848fa5" stroke-width="2"/>
+              <line x1="140" y1="45" x2="190" y2="45" stroke="#848fa5" stroke-width="2"/>
+              <line x1="140" y1="75" x2="190" y2="75" stroke="#848fa5" stroke-width="2"/>
+              <text x="15" y="42" fill="#c14953" font-family="monospace" font-size="11">S</text>
+              <text x="15" y="72" fill="#c14953" font-family="monospace" font-size="11">R</text>
+              <text x="145" y="42" fill="#e5dcc5" font-family="monospace" font-size="11">Q</text>
+              <text x="143" y="72" fill="#e5dcc5" font-family="monospace" font-size="11">Q'</text>
+            </svg>
+          </div>
+          <div class="truth-table dark-table">
+            <table>
+              <thead><tr><th>S</th><th>R</th><th>Q(next)</th><th>State</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td>Q(prev)</td><td class="state-hold">Hold</td></tr>
+                <tr><td>0</td><td>1</td><td class="out-low">0</td><td class="state-reset">Reset</td></tr>
+                <tr><td>1</td><td>0</td><td class="out-high">1</td><td class="state-set">Set</td></tr>
+                <tr><td>1</td><td>1</td><td>X</td><td class="state-invalid">Invalid</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- JK FF -->
+        <div class="ff-card">
+          <div class="ff-badge">JK</div>
+          <h3>JK Flip-Flop</h3>
+          <p>An improved SR flip-flop that eliminates the invalid state. When J=K=1, the output toggles. It's the most versatile flip-flop and can implement all other types.</p>
+          <div class="ff-diagram">
+            <svg viewBox="0 0 200 120" class="ff-svg">
+              <rect x="60" y="20" width="80" height="80" rx="4" fill="none" stroke="#c14953" stroke-width="2"/>
+              <text x="100" y="65" fill="#c14953" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">JK</text>
+              <line x1="10" y1="45" x2="60" y2="45" stroke="#c14953" stroke-width="2"/>
+              <line x1="10" y1="75" x2="60" y2="75" stroke="#c14953" stroke-width="2"/>
+              <line x1="140" y1="45" x2="190" y2="45" stroke="#c14953" stroke-width="2"/>
+              <line x1="140" y1="75" x2="190" y2="75" stroke="#c14953" stroke-width="2"/>
+              <line x1="100" y1="100" x2="100" y2="110" stroke="#c14953" stroke-width="2"/>
+              <polygon points="90,110 100,100 110,110" fill="none" stroke="#c14953" stroke-width="1.5"/>
+              <text x="15" y="42" fill="#848fa5" font-family="monospace" font-size="11">J</text>
+              <text x="15" y="72" fill="#848fa5" font-family="monospace" font-size="11">K</text>
+              <text x="145" y="42" fill="#e5dcc5" font-family="monospace" font-size="11">Q</text>
+              <text x="143" y="72" fill="#e5dcc5" font-family="monospace" font-size="11">Q'</text>
+            </svg>
+          </div>
+          <div class="truth-table dark-table">
+            <table>
+              <thead><tr><th>J</th><th>K</th><th>Q(next)</th><th>State</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td>Q(prev)</td><td class="state-hold">Hold</td></tr>
+                <tr><td>0</td><td>1</td><td class="out-low">0</td><td class="state-reset">Reset</td></tr>
+                <tr><td>1</td><td>0</td><td class="out-high">1</td><td class="state-set">Set</td></tr>
+                <tr><td>1</td><td>1</td><td>Q'(prev)</td><td class="state-toggle">Toggle</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- D FF -->
+        <div class="ff-card">
+          <div class="ff-badge">D</div>
+          <h3>D Flip-Flop</h3>
+          <p>Data (or Delay) flip-flop — the simplest. The output Q follows input D on the clock edge. It eliminates the invalid state by tying R=S̄. Used for data storage and registers.</p>
+          <div class="ff-diagram">
+            <svg viewBox="0 0 200 120" class="ff-svg">
+              <rect x="60" y="20" width="80" height="80" rx="4" fill="none" stroke="#4c4c47" stroke-width="2"/>
+              <text x="100" y="65" fill="#e5dcc5" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">D</text>
+              <line x1="10" y1="60" x2="60" y2="60" stroke="#4c4c47" stroke-width="2"/>
+              <line x1="140" y1="45" x2="190" y2="45" stroke="#4c4c47" stroke-width="2"/>
+              <line x1="140" y1="75" x2="190" y2="75" stroke="#4c4c47" stroke-width="2"/>
+              <line x1="100" y1="100" x2="100" y2="110" stroke="#c14953" stroke-width="2"/>
+              <polygon points="90,110 100,100 110,110" fill="none" stroke="#c14953" stroke-width="1.5"/>
+              <text x="15" y="57" fill="#848fa5" font-family="monospace" font-size="11">D</text>
+              <text x="145" y="42" fill="#e5dcc5" font-family="monospace" font-size="11">Q</text>
+              <text x="143" y="72" fill="#e5dcc5" font-family="monospace" font-size="11">Q'</text>
+              <text x="95" y="118" fill="#c14953" font-family="monospace" font-size="9">CLK</text>
+            </svg>
+          </div>
+          <div class="truth-table dark-table">
+            <table>
+              <thead><tr><th>CLK</th><th>D</th><th>Q(next)</th></tr></thead>
+              <tbody>
+                <tr><td>↑</td><td>0</td><td class="out-low">0</td></tr>
+                <tr><td>↑</td><td>1</td><td class="out-high">1</td></tr>
+                <tr><td>0/1</td><td>X</td><td>Q(prev)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- T FF -->
+        <div class="ff-card">
+          <div class="ff-badge">T</div>
+          <h3>T Flip-Flop</h3>
+          <p>Toggle flip-flop — output changes state every clock pulse when T=1. Derived from JK with J=K=T. Essential building block for binary counters.</p>
+          <div class="ff-diagram">
+            <svg viewBox="0 0 200 120" class="ff-svg">
+              <rect x="60" y="20" width="80" height="80" rx="4" fill="none" stroke="#2d2d2a" stroke-width="2"/>
+              <text x="100" y="65" fill="#e5dcc5" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">T</text>
+              <line x1="10" y1="60" x2="60" y2="60" stroke="#848fa5" stroke-width="2"/>
+              <line x1="140" y1="45" x2="190" y2="45" stroke="#848fa5" stroke-width="2"/>
+              <line x1="140" y1="75" x2="190" y2="75" stroke="#848fa5" stroke-width="2"/>
+              <line x1="100" y1="100" x2="100" y2="110" stroke="#c14953" stroke-width="2"/>
+              <polygon points="90,110 100,100 110,110" fill="none" stroke="#c14953" stroke-width="1.5"/>
+              <text x="15" y="57" fill="#848fa5" font-family="monospace" font-size="11">T</text>
+              <text x="145" y="42" fill="#e5dcc5" font-family="monospace" font-size="11">Q</text>
+              <text x="143" y="72" fill="#e5dcc5" font-family="monospace" font-size="11">Q'</text>
+            </svg>
+          </div>
+          <div class="truth-table dark-table">
+            <table>
+              <thead><tr><th>CLK</th><th>T</th><th>Q(next)</th><th>State</th></tr></thead>
+              <tbody>
+                <tr><td>↑</td><td>0</td><td>Q(prev)</td><td class="state-hold">Hold</td></tr>
+                <tr><td>↑</td><td>1</td><td>Q'(prev)</td><td class="state-toggle">Toggle</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waveform Animation -->
+      <div class="waveform-section">
+        <div class="section-tag light">Waveform Visualization — D Flip-Flop</div>
+        <div class="waveform-container">
+          <canvas id="waveformCanvas" width="800" height="180"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COUNTERS ========== -->
+  <section class="concept-section" id="counters">
+    <div class="container">
+      <div class="concept-header">
+        <div class="concept-number">03</div>
+        <div>
+          <div class="section-tag"> Sequential Logic</div>
+          <h2 class="concept-title">Counters</h2>
+        </div>
+      </div>
+      <div class="concept-intro">
+        <p>A <strong>counter</strong> is a sequential circuit that cycles through a predefined sequence of states upon receiving clock pulses. Counters are built from cascaded flip-flops and are essential for timing, frequency division, event counting, and control sequencing in digital systems.</p>
+      </div>
+      <div class="counter-types">
+        <div class="counter-card">
+          <h3>Ripple (Asynchronous) Counter</h3>
+          <p>In a ripple counter, only the first flip-flop receives the external clock. Each subsequent flip-flop is clocked by the output of the previous one. Simple but has propagation delay (ripple effect).</p>
+          <div class="counter-diagram">
+            <div class="ff-block">FF₀<div class="ff-clk">CLK→</div></div>
+            <div class="counter-arrow">Q₀→</div>
+            <div class="ff-block">FF₁<div class="ff-clk">Q₀→</div></div>
+            <div class="counter-arrow">Q₁→</div>
+            <div class="ff-block">FF₂<div class="ff-clk">Q₁→</div></div>
+            <div class="counter-arrow">Q₂→</div>
+            <div class="ff-block">FF₃<div class="ff-clk">Q₂→</div></div>
+          </div>
+          <div class="count-sequence">
+            <div class="seq-label">4-bit sequence (0→15→0):</div>
+            <div class="seq-bits" id="rippleAnim">
+              <span class="bit-box">0000</span><span class="bit-box">0001</span><span class="bit-box">0010</span>
+              <span class="bit-box">0011</span><span class="bit-box">0100</span><span class="bit-box">0101</span>
+              <span class="bit-box">0110</span><span class="bit-box">0111</span><span class="bit-box">1000</span>
+            </div>
+          </div>
+        </div>
+        <div class="counter-card">
+          <h3>Synchronous Counter</h3>
+          <p>All flip-flops receive the same clock simultaneously. No ripple delay. Uses combinational logic to determine when each flip-flop should toggle. Faster and more reliable than ripple counters.</p>
+          <div class="counter-diagram">
+            <div class="ff-block sync">FF₀</div>
+            <div class="ff-block sync">FF₁</div>
+            <div class="ff-block sync">FF₂</div>
+            <div class="ff-block sync">FF₃</div>
+          </div>
+          <div class="sync-clk">← CLK connects to all simultaneously →</div>
+          <div class="advantage-box">
+            <strong>Advantages:</strong> No propagation delay, higher operating frequency, more predictable timing.
+          </div>
+        </div>
+        <div class="counter-card">
+          <h3>Up/Down Counter</h3>
+          <p>A bidirectional counter that can count upward or downward based on a direction control input. When UP=1, it increments; when DOWN=1, it decrements. Essential in ADCs, position encoders, and motor control.</p>
+          <div class="updown-viz">
+            <div class="ud-track">
+              <div class="ud-counter" id="udCounter">0000</div>
+              <div class="ud-controls">
+                <button class="ud-btn up-btn" onclick="changeCount(1)">▲ UP</button>
+                <button class="ud-btn dn-btn" onclick="changeCount(-1)">▼ DOWN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== REGISTERS ========== -->
+  <section class="concept-section dark-section" id="registers">
+    <div class="container">
+      <div class="concept-header light">
+        <div class="concept-number light">04</div>
+        <div>
+          <div class="section-tag light"> Data Storage</div>
+          <h2 class="concept-title light">Registers</h2>
+        </div>
+      </div>
+      <div class="concept-intro light">
+        <p>A <strong>register</strong> is a group of flip-flops working together to store a multi-bit binary word. An n-bit register consists of n flip-flops and can store an n-bit binary number. Registers are used for temporary data storage, data transfer, and arithmetic operations in CPUs and digital systems.</p>
+      </div>
+      <div class="register-grid">
+        <div class="reg-card">
+          <div class="reg-type">SISO</div>
+          <h3>Serial In, Serial Out</h3>
+          <p>Data is entered one bit at a time and retrieved one bit at a time. Creates a delay line — data shifts through the chain of flip-flops one position per clock.</p>
+          <div class="shift-viz" id="sisoViz">
+            <div class="shift-track">
+              <div class="shift-cell" id="s0">0</div>
+              <div class="shift-arrow">→</div>
+              <div class="shift-cell" id="s1">0</div>
+              <div class="shift-arrow">→</div>
+              <div class="shift-cell" id="s2">0</div>
+              <div class="shift-arrow">→</div>
+              <div class="shift-cell" id="s3">0</div>
+            </div>
+            <button class="shift-btn" onclick="shiftSISO()">⟳ Shift</button>
+          </div>
+        </div>
+        <div class="reg-card">
+          <div class="reg-type">SIPO</div>
+          <h3>Serial In, Parallel Out</h3>
+          <p>Data enters serially but all bits are read simultaneously. Used to convert serial data (e.g., from UART) into parallel form for processing.</p>
+          <div class="sipo-viz">
+            <div class="sipo-serial">→ Serial Input</div>
+            <div class="sipo-cells">
+              <div class="sipo-cell">Q₃</div>
+              <div class="sipo-cell">Q₂</div>
+              <div class="sipo-cell">Q₁</div>
+              <div class="sipo-cell">Q₀</div>
+            </div>
+            <div class="sipo-parallel">↓ ↓ ↓ ↓ Parallel Output</div>
+          </div>
+        </div>
+        <div class="reg-card">
+          <div class="reg-type">PISO</div>
+          <h3>Parallel In, Serial Out</h3>
+          <p>All bits are loaded simultaneously but read one bit at a time. Used to serialize parallel data for transmission over serial lines.</p>
+          <div class="sipo-viz">
+            <div class="sipo-parallel" style="margin-bottom:8px">↑ ↑ ↑ ↑ Parallel Input</div>
+            <div class="sipo-cells">
+              <div class="sipo-cell">D₃</div>
+              <div class="sipo-cell">D₂</div>
+              <div class="sipo-cell">D₁</div>
+              <div class="sipo-cell">D₀</div>
+            </div>
+            <div class="sipo-serial">→ Serial Output</div>
+          </div>
+        </div>
+        <div class="reg-card">
+          <div class="reg-type">PIPO</div>
+          <h3>Parallel In, Parallel Out</h3>
+          <p>All bits load and read simultaneously. Used as buffer registers and temporary storage in CPUs. All flip-flops share the same clock signal.</p>
+          <div class="pipo-viz">
+            <div class="pipo-row in">D₃ D₂ D₁ D₀ ↓↓↓↓</div>
+            <div class="pipo-reg">
+              <div class="pipo-cell">FF₃</div>
+              <div class="pipo-cell">FF₂</div>
+              <div class="pipo-cell">FF₁</div>
+              <div class="pipo-cell">FF₀</div>
+            </div>
+            <div class="pipo-row out">↓↓↓↓ Q₃ Q₂ Q₁ Q₀</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">DEIL</div>
+          <p>Digital Electronics Interactive Lab</p>
+        </div>
+        <div class="footer-links">
+          <strong>Navigation</strong>
+          <a href="index.html">Home</a>
+          <a href="concepts.html">Concepts</a>
+          <a href="lab.html">Lab</a>
+          <a href="about.html">About Us</a>
+        </div>
+        <div class="footer-links">
+          <strong>Concepts</strong>
+          <a href="#logic-gates">Logic Gates</a>
+          <a href="#flip-flops">Flip-Flops</a>
+          <a href="#counters">Counters</a>
+          <a href="#registers">Registers</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 DEIL — Digital Electronics Interactive Lab</div>
+    </div>
+  </footer>
+
+  <script src="concepts.js"></script>
+</body>
+</html>

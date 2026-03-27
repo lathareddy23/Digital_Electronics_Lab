@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Lab — DEIL</title>
+  <link rel="stylesheet" href="lab.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="site-title-bar"><span class="site-title-text">DIGITAL ELECTRONICS INTERACTIVE LAB</span></div>
+
+  <nav class="navbar">
+    <div class="nav-logo">DEIL</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="concepts.html">Concepts</a></li>
+      <li><a href="lab.html" class="active">Lab</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="concepts.html">Concepts</a>
+    <a href="lab.html">Lab</a>
+    <a href="about.html">About Us</a>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-tag">Interactive Lab</div>
+    <h1>Experiment &amp; <span class="accent">Simulate</span></h1>
+    <p>Real-time digital circuit simulators. Build, toggle, analyze, and learn hands-on.</p>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="gates">⊕ Logic Gate Simulator</button>
+    <button class="tab-btn" data-tab="boolean">∑ Boolean Solver</button>
+    <button class="tab-btn" data-tab="flipflop">⟳ Flip-Flop Simulator</button>
+  </div>
+
+  <!-- ========== TAB: LOGIC GATES ========== -->
+  <div class="tab-panel active" id="tab-gates">
+    <div class="lab-container">
+      <div class="lab-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Gate Type</div>
+          <div class="gate-selector">
+            <button class="gate-btn active" data-gate="AND">AND</button>
+            <button class="gate-btn" data-gate="OR">OR</button>
+            <button class="gate-btn" data-gate="NOT">NOT</button>
+            <button class="gate-btn" data-gate="NAND">NAND</button>
+            <button class="gate-btn" data-gate="NOR">NOR</button>
+            <button class="gate-btn" data-gate="XOR">XOR</button>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Inputs</div>
+          <div class="input-controls">
+            <div class="input-row">
+              <span class="input-label">A</span>
+              <div class="toggle-switch" id="toggleA" data-value="0">
+                <div class="toggle-knob"></div>
+                <span class="toggle-val">0</span>
+              </div>
+            </div>
+            <div class="input-row" id="inputBRow">
+              <span class="input-label">B</span>
+              <div class="toggle-switch" id="toggleB" data-value="0">
+                <div class="toggle-knob"></div>
+                <span class="toggle-val">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Output</div>
+          <div class="led-output">
+            <div class="led-circle" id="ledOutput"></div>
+            <div class="led-info">
+              <div class="led-value" id="ledValue">0</div>
+              <div class="led-state" id="ledState">LOW</div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Expression</div>
+          <div class="expression-box" id="gateExpression">Y = A · B</div>
+        </div>
+      </div>
+      <div class="lab-main">
+        <!-- Circuit Diagram Area -->
+        <div class="circuit-panel">
+          <div class="circuit-label">Circuit Diagram</div>
+          <svg id="gateSVG" viewBox="0 0 500 220" class="circuit-area-svg">
+            <!-- Dynamically updated -->
+          </svg>
+        </div>
+        <!-- Dynamic Truth Table -->
+        <div class="truth-panel">
+          <div class="circuit-label">Truth Table — Current Gate</div>
+          <div class="table-scroll">
+            <table class="lab-table" id="dynamicTruthTable">
+              <!-- Dynamically generated -->
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TAB: BOOLEAN SOLVER ========== -->
+  <div class="tab-panel" id="tab-boolean">
+    <div class="lab-container">
+      <div class="lab-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Boolean Expression</div>
+          <div class="expr-input-wrap">
+            <input type="text" id="boolInput" placeholder="e.g. A·B + A'·C" class="bool-input"/>
+            <div class="input-hint">Use: · for AND, + for OR, ' for NOT, ( ) for grouping</div>
+          </div>
+          <div class="example-exprs">
+            <div class="ex-label">Quick Examples:</div>
+            <button class="expr-example" data-expr="A·B + A'·B'">A·B + A'·B'</button>
+            <button class="expr-example" data-expr="A + A'·B">A + A'·B</button>
+            <button class="expr-example" data-expr="A·B·C + A'·B">A·B·C + A'·B</button>
+            <button class="expr-example" data-expr="(A + B)·(A' + C)">（A+B）·(A'+C)</button>
+          </div>
+          <button class="btn-solve" id="solveBtn">Solve →</button>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Variables</div>
+          <div class="var-selector">
+            <label><input type="radio" name="vars" value="2" checked/> 2 Variables</label>
+            <label><input type="radio" name="vars" value="3"/> 3 Variables</label>
+          </div>
+        </div>
+      </div>
+      <div class="lab-main">
+        <div class="solver-output" id="solverOutput">
+          <div class="solver-placeholder">
+            <div class="placeholder-icon">∑</div>
+            <p>Enter a Boolean expression and click <strong>Solve</strong> to see simplification steps and K-map.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TAB: FLIP-FLOP ========== -->
+  <div class="tab-panel" id="tab-flipflop">
+    <div class="lab-container">
+      <div class="lab-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Flip-Flop Type</div>
+          <div class="ff-type-btns">
+            <button class="ff-type-btn active" data-ff="SR">SR</button>
+            <button class="ff-type-btn" data-ff="JK">JK</button>
+            <button class="ff-type-btn" data-ff="D">D</button>
+            <button class="ff-type-btn" data-ff="T">T</button>
+          </div>
+        </div>
+        <div class="sidebar-section" id="ffInputArea">
+          <!-- dynamic inputs -->
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Clock</div>
+          <button class="clk-btn" id="clkBtn">⚡ Pulse Clock</button>
+          <div class="clk-info">Rising edge triggered</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Outputs</div>
+          <div class="ff-outputs">
+            <div class="ff-out-row">
+              <span>Q</span>
+              <div class="led-circle small" id="ffLedQ"></div>
+              <span class="ff-out-val" id="ffQ">0</span>
+            </div>
+            <div class="ff-out-row">
+              <span>Q'</span>
+              <div class="led-circle small off" id="ffLedQbar"></div>
+              <span class="ff-out-val" id="ffQbar">1</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <button class="reset-btn" id="ffResetBtn">↺ Reset</button>
+        </div>
+      </div>
+      <div class="lab-main">
+        <div class="ff-sim-panel">
+          <!-- FF Diagram -->
+          <div class="circuit-panel" style="flex:0 0 auto">
+            <div class="circuit-label">Flip-Flop Block Diagram</div>
+            <svg id="ffSVG" viewBox="0 0 440 180" class="circuit-area-svg" style="max-height:180px">
+            </svg>
+          </div>
+          <!-- State Display -->
+          <div class="state-panel">
+            <div class="circuit-label">Current State</div>
+            <div class="state-display">
+              <div class="state-box" id="stateBox">
+                <div class="state-label">State</div>
+                <div class="state-value" id="stateValue">RESET</div>
+              </div>
+              <div class="transition-arrow">→</div>
+              <div class="state-box next">
+                <div class="state-label">Q</div>
+                <div class="state-value" id="nextQ">0</div>
+              </div>
+              <div class="transition-arrow">|</div>
+              <div class="state-box next">
+                <div class="state-label">Q'</div>
+                <div class="state-value" id="nextQbar">1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Waveform -->
+        <div class="waveform-panel">
+          <div class="circuit-label">Waveform History (last 16 pulses)</div>
+          <canvas id="ffWaveCanvas" width="720" height="160"></canvas>
+        </div>
+        <!-- State History Table -->
+        <div class="truth-panel" style="margin-top:1rem">
+          <div class="circuit-label">State Transition History</div>
+          <div class="table-scroll">
+            <table class="lab-table" id="ffHistoryTable">
+              <thead><tr><th>Pulse</th><th>Inputs</th><th>Q(prev)</th><th>Q(next)</th><th>State</th></tr></thead>
+              <tbody id="ffHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">DEIL</div>
+          <p>Digital Electronics Interactive Lab</p>
+        </div>
+        <div class="footer-links">
+          <strong>Navigation</strong>
+          <a href="index.html">Home</a>
+          <a href="concepts.html">Concepts</a>
+          <a href="lab.html">Lab</a>
+          <a href="about.html">About Us</a>
+        </div>
+        <div class="footer-links">
+          <strong>Lab Modules</strong>
+          <a href="lab.html?tab=gates">Gate Simulator</a>
+          <a href="lab.html?tab=boolean">Boolean Solver</a>
+          <a href="lab.html?tab=flipflop">Flip-Flop Sim</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 DEIL — Digital Electronics Interactive Lab</div>
+    </div>
+  </footer>
+
+  <script src="lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Electronics Interactive Lab</title>
+  <link rel="stylesheet" href="index.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Site Title Bar -->
+  <div class="site-title-bar">
+    <span class="site-title-text">DIGITAL ELECTRONICS INTERACTIVE LAB</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">DEIL</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="concepts.html">Concepts</a></li>
+      <li><a href="lab.html">Lab</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="concepts.html">Concepts</a>
+    <a href="lab.html">Lab</a>
+    <a href="about.html">About Us</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Interactive Learning Platform</div>
+      <h1 class="hero-title">
+        Learn Digital<br/>
+        <span class="accent">Electronics</span><br/>
+        Interactively
+      </h1>
+      <p class="hero-subtitle">Explore logic gates, flip-flops, counters and registers through hands-on simulations and real-time visualizations.</p>
+      <div class="hero-cta">
+        <a href="lab.html" class="btn-primary">Open Lab →</a>
+        <a href="concepts.html" class="btn-secondary">Browse Concepts</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">6+</span><span class="stat-label">Gate Types</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4</span><span class="stat-label">Flip-Flops</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Lab Modules</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="circuit-art">
+        <svg viewBox="0 0 400 350" class="circuit-svg">
+          <!-- Circuit lines -->
+          <line x1="50" y1="80" x2="150" y2="80" stroke="#c14953" stroke-width="2" class="circuit-line"/>
+          <line x1="50" y1="120" x2="150" y2="120" stroke="#c14953" stroke-width="2" class="circuit-line"/>
+          <line x1="220" y1="100" x2="320" y2="100" stroke="#c14953" stroke-width="2" class="circuit-line"/>
+          <line x1="50" y1="220" x2="150" y2="220" stroke="#848fa5" stroke-width="2" class="circuit-line"/>
+          <line x1="50" y1="260" x2="150" y2="260" stroke="#848fa5" stroke-width="2" class="circuit-line"/>
+          <line x1="220" y1="240" x2="320" y2="240" stroke="#848fa5" stroke-width="2" class="circuit-line"/>
+          <!-- AND Gate top -->
+          <path d="M150 60 L185 60 Q220 60 220 100 Q220 140 185 140 L150 140 Z" fill="none" stroke="#c14953" stroke-width="2.5"/>
+          <text x="168" y="105" fill="#c14953" font-family="Space Mono" font-size="11" text-anchor="middle">AND</text>
+          <!-- OR Gate bottom -->
+          <path d="M150 200 Q165 200 185 210 Q220 225 220 240 Q220 255 185 270 Q165 280 150 280 Q163 260 163 240 Q163 220 150 200Z" fill="none" stroke="#848fa5" stroke-width="2.5"/>
+          <text x="182" y="245" fill="#848fa5" font-family="Space Mono" font-size="11" text-anchor="middle">OR</text>
+          <!-- LED indicators -->
+          <circle cx="330" cy="100" r="12" fill="#c14953" class="led-pulse"/>
+          <circle cx="330" cy="240" r="12" fill="#848fa5" class="led-pulse-blue"/>
+          <!-- Nodes -->
+          <circle cx="50" cy="80" r="4" fill="#4c4c47"/>
+          <circle cx="50" cy="120" r="4" fill="#4c4c47"/>
+          <circle cx="50" cy="220" r="4" fill="#4c4c47"/>
+          <circle cx="50" cy="260" r="4" fill="#4c4c47"/>
+          <!-- Switch visuals -->
+          <rect x="20" y="72" width="24" height="16" rx="8" fill="#2d2d2a" stroke="#c14953" stroke-width="1.5"/>
+          <rect x="20" y="112" width="24" height="16" rx="8" fill="#2d2d2a" stroke="#848fa5" stroke-width="1.5"/>
+          <rect x="20" y="212" width="24" height="16" rx="8" fill="#2d2d2a" stroke="#c14953" stroke-width="1.5"/>
+          <rect x="20" y="252" width="24" height="16" rx="8" fill="#2d2d2a" stroke="#848fa5" stroke-width="1.5"/>
+          <text x="32" y="84" fill="#c14953" font-family="Space Mono" font-size="9" text-anchor="middle">1</text>
+          <text x="32" y="124" fill="#848fa5" font-family="Space Mono" font-size="9" text-anchor="middle">0</text>
+          <text x="32" y="224" fill="#c14953" font-family="Space Mono" font-size="9" text-anchor="middle">1</text>
+          <text x="32" y="264" fill="#848fa5" font-family="Space Mono" font-size="9" text-anchor="middle">1</text>
+        </svg>
+        <div class="floating-badge badge-1">HIGH</div>
+        <div class="floating-badge badge-2">LOW</div>
+        <div class="floating-badge badge-3">CLK ↑</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Digital Electronics -->
+  <section class="about-section">
+    <div class="container">
+      <div class="section-tag">What is Digital Electronics?</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>The Foundation of Modern Computing</h2>
+          <p>Digital electronics is the branch of electronics that deals with digital signals — discrete values of 0 and 1 — to represent information and perform logical operations. Unlike analog electronics which work with continuous signals, digital systems operate in binary: on or off, true or false, HIGH or LOW.</p>
+          <p>From the microprocessor in your smartphone to the memory chips in your laptop, every modern computing device is built on the principles of digital electronics — logic gates, flip-flops, registers, and counters working together in perfect harmony.</p>
+          <div class="about-highlights">
+            <div class="highlight-item"><span class="h-icon">⚡</span><span>Binary Logic (0 &amp; 1)</span></div>
+            <div class="highlight-item"><span class="h-icon">🔀</span><span>Combinational Circuits</span></div>
+            <div class="highlight-item"><span class="h-icon">🔄</span><span>Sequential Circuits</span></div>
+            <div class="highlight-item"><span class="h-icon">💾</span><span>Memory Elements</span></div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="binary-rain" id="binaryRain"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concepts Section -->
+  <section class="concepts-section" id="concepts">
+    <div class="container">
+      <div class="section-tag"> Core Concepts</div>
+      <h2 class="section-title">What You'll Learn</h2>
+      <p class="section-sub">Click any concept card to explore in depth with interactive animations and examples.</p>
+      <div class="concepts-grid">
+        <div class="concept-card" data-target="concepts.html#logic-gates">
+          <div class="card-icon-wrap" style="background:rgba(193,73,83,0.12)">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <rect x="8" y="16" width="20" height="16" rx="0" fill="none" stroke="#c14953" stroke-width="2"/>
+              <path d="M28 16 L36 16 Q44 24 44 24 Q44 24 36 32 L28 32" fill="none" stroke="#c14953" stroke-width="2"/>
+              <line x1="2" y1="20" x2="8" y2="20" stroke="#c14953" stroke-width="2"/>
+              <line x1="2" y1="28" x2="8" y2="28" stroke="#c14953" stroke-width="2"/>
+              <line x1="44" y1="24" x2="48" y2="24" stroke="#c14953" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Logic Gates</h3>
+          <p>The building blocks of all digital circuits. AND, OR, NOT, NAND, NOR, XOR — understand how inputs combine to produce outputs.</p>
+          <div class="card-tags">
+            <span>AND</span><span>OR</span><span>NOT</span><span>XOR</span>
+          </div>
+          <div class="card-arrow">Explore →</div>
+        </div>
+
+        <div class="concept-card" data-target="concepts.html#flip-flops">
+          <div class="card-icon-wrap" style="background:rgba(132,143,165,0.12)">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <rect x="10" y="10" width="28" height="28" rx="2" fill="none" stroke="#848fa5" stroke-width="2"/>
+              <line x1="2" y1="18" x2="10" y2="18" stroke="#848fa5" stroke-width="2"/>
+              <line x1="2" y1="30" x2="10" y2="30" stroke="#848fa5" stroke-width="2"/>
+              <line x1="38" y1="18" x2="46" y2="18" stroke="#848fa5" stroke-width="2"/>
+              <line x1="38" y1="30" x2="46" y2="30" stroke="#848fa5" stroke-width="2"/>
+              <text x="24" y="27" fill="#848fa5" font-family="monospace" font-size="9" text-anchor="middle">FF</text>
+              <path d="M16 38 L16 44 L24 44" fill="none" stroke="#848fa5" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Flip-Flops</h3>
+          <p>Memory elements that store a single bit of data. SR, JK, D, and T flip-flops form the basis of all sequential digital circuits.</p>
+          <div class="card-tags">
+            <span>SR</span><span>JK</span><span>D</span><span>T</span>
+          </div>
+          <div class="card-arrow">Explore →</div>
+        </div>
+
+        <div class="concept-card" data-target="concepts.html#counters">
+          <div class="card-icon-wrap" style="background:rgba(76,76,71,0.15)">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <rect x="6" y="14" width="12" height="20" rx="1" fill="none" stroke="#4c4c47" stroke-width="2"/>
+              <rect x="22" y="14" width="12" height="20" rx="1" fill="none" stroke="#4c4c47" stroke-width="2"/>
+              <rect x="38" y="14" width="4" height="20" rx="1" fill="none" stroke="#4c4c47" stroke-width="2"/>
+              <text x="12" y="27" fill="#4c4c47" font-family="monospace" font-size="9" text-anchor="middle">01</text>
+              <text x="28" y="27" fill="#4c4c47" font-family="monospace" font-size="9" text-anchor="middle">10</text>
+              <line x1="18" y1="34" x2="22" y2="34" stroke="#c14953" stroke-width="1.5"/>
+              <line x1="34" y1="34" x2="38" y2="34" stroke="#c14953" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Counters</h3>
+          <p>Sequential circuits that cycle through a defined sequence of states. Ripple, synchronous, up/down — essential for timing and control.</p>
+          <div class="card-tags">
+            <span>Ripple</span><span>Sync</span><span>Up/Down</span>
+          </div>
+          <div class="card-arrow">Explore →</div>
+        </div>
+
+        <div class="concept-card" data-target="concepts.html#registers">
+          <div class="card-icon-wrap" style="background:rgba(45,45,42,0.12)">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <rect x="4" y="18" width="8" height="12" rx="1" fill="none" stroke="#2d2d2a" stroke-width="2"/>
+              <rect x="16" y="18" width="8" height="12" rx="1" fill="none" stroke="#2d2d2a" stroke-width="2"/>
+              <rect x="28" y="18" width="8" height="12" rx="1" fill="none" stroke="#2d2d2a" stroke-width="2"/>
+              <rect x="40" y="18" width="4" height="12" rx="1" fill="none" stroke="#2d2d2a" stroke-width="2"/>
+              <text x="8" y="27" fill="#c14953" font-family="monospace" font-size="7" text-anchor="middle">1</text>
+              <text x="20" y="27" fill="#c14953" font-family="monospace" font-size="7" text-anchor="middle">0</text>
+              <text x="32" y="27" fill="#c14953" font-family="monospace" font-size="7" text-anchor="middle">1</text>
+              <text x="42" y="27" fill="#c14953" font-family="monospace" font-size="7" text-anchor="middle">1</text>
+              <line x1="4" y1="36" x2="44" y2="36" stroke="#848fa5" stroke-width="1"/>
+              <line x1="4" y1="38" x2="4" y2="42" stroke="#848fa5" stroke-width="1"/>
+              <line x1="44" y1="38" x2="44" y2="42" stroke="#848fa5" stroke-width="1"/>
+            </svg>
+          </div>
+          <h3>Registers</h3>
+          <p>Groups of flip-flops working together to store multi-bit data. SISO, SIPO, PISO, PIPO — the backbone of data storage and transfer.</p>
+          <div class="card-tags">
+            <span>SISO</span><span>PIPO</span><span>Shift</span>
+          </div>
+          <div class="card-arrow">Explore →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Labs Section -->
+  <section class="labs-section" id="labs">
+    <div class="container">
+      <div class="section-tag">Interactive Labs</div>
+      <h2 class="section-title">Hands-On Experiments</h2>
+      <p class="section-sub">Select a lab module to start experimenting in real-time.</p>
+      <div class="lab-selector">
+        <label class="lab-radio-card" id="lab-radio-1">
+          <input type="radio" name="lab" value="gates" checked/>
+          <div class="radio-content">
+            <div class="radio-icon">⊕</div>
+            <div class="radio-text">
+              <strong>Logic Gate Simulator</strong>
+              <span>Toggle inputs, choose gate type, see output instantly</span>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+        </label>
+        <label class="lab-radio-card" id="lab-radio-2">
+          <input type="radio" name="lab" value="boolean"/>
+          <div class="radio-content">
+            <div class="radio-icon">∑</div>
+            <div class="radio-text">
+              <strong>Boolean Expression Solver</strong>
+              <span>Input expressions, get simplified results with K-map</span>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+        </label>
+        <label class="lab-radio-card" id="lab-radio-3">
+          <input type="radio" name="lab" value="flipflop"/>
+          <div class="radio-content">
+            <div class="radio-icon">⟳</div>
+            <div class="radio-text">
+              <strong>Flip-Flop Simulator</strong>
+              <span>Clock pulses, state transitions, waveform animation</span>
+            </div>
+            <div class="radio-dot"></div>
+          </div>
+        </label>
+      </div>
+      <div style="text-align:center; margin-top:2rem;">
+        <button class="btn-primary" id="openLabBtn">Open Selected Lab →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">DEIL</div>
+          <p>Digital Electronics Interactive Lab — Learn by doing, not just reading.</p>
+        </div>
+        <div class="footer-links">
+          <strong>Navigation</strong>
+          <a href="index.html">Home</a>
+          <a href="concepts.html">Concepts</a>
+          <a href="lab.html">Lab</a>
+          <a href="about.html">About Us</a>
+        </div>
+        <div class="footer-links">
+          <strong>Lab Modules</strong>
+          <a href="lab.html">Gate Simulator</a>
+          <a href="lab.html">Boolean Solver</a>
+          <a href="lab.html">Flip-Flop Sim</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 DEIL — Digital Electronics Interactive Lab</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
